@@ -1,25 +1,22 @@
-import java.util.HashMap;
-import java.util.*;
 class Solution {
     public int majorityElement(int[] nums) {
 
-        Arrays.sort(nums);
-        HashMap<Integer, Integer> map = new HashMap<>();
+        int count = 0;
+        int ans = 0;
 
-        int n = nums.length;
+        for (int i = 0; i < nums.length; i++){
 
-        for (int num : nums) {
-            if (map.containsKey(num)) {
-                map.put(num, map.get(num) + 1);
-            } else {
-                map.put(num, 1);
+            if (count == 0) {
+                ans = nums[i];
             }
 
-            if (map.get(num) > n / 2) {
-                return num;
+            if (nums[i] == ans) {
+                count++;
+            } else {
+                count--;
             }
         }
 
-        return -1;
+        return ans;
     }
 }
