@@ -1,12 +1,13 @@
 class Solution {
     public boolean isPowerOfThree(int n) {
-
-        for (int i = 0; Math.pow(3, i) <= n; i++) {
-            if (Math.pow(3, i) == n) {
-                return true;
-            }
+        if(n == 1){
+            return true;
         }
-
-        return false;
+        if(n<=0 || n % 3 != 0){
+            return false;
+        }
+        int res = n/3;
+        return isPowerOfThree(res);
+        
     }
 }
